@@ -362,7 +362,7 @@ func on_dealt_damage(dmg: float) -> void:
 		hp = minf(max_hp, hp + dmg * lifesteal_pct)
 
 func start_recall() -> void:
-	if _dead or is_recalling or _stun_timer > 0.0:
+	if _dead or is_recalling or stun_timer > 0.0:
 		return
 	is_recalling = true
 	recall_timer = 2.5
@@ -372,7 +372,7 @@ func start_recall() -> void:
 		_main.play_sfx("recall")
 
 func apply_stun(dur: float) -> void:
-	_stun_timer = maxf(_stun_timer, dur)
+	stun_timer = maxf(stun_timer, dur)
 	is_recalling = false
 	VFX.spawn_ring(_main, global_position, Color(0.3, 0.9, 1.0), 1.4, 0.28)
 
@@ -466,8 +466,8 @@ func _process(delta: float) -> void:
 			_update_animation(delta, false)
 			return
 
-	if _stun_timer > 0.0:
-		_stun_timer -= delta
+	if stun_timer > 0.0:
+		stun_timer -= delta
 		_update_animation(delta, false)
 		return
 
@@ -554,7 +554,7 @@ func _get_forward_dir() -> Vector3:
 	return Vector3(-sin(rotation.y), 0.0, -cos(rotation.y)).normalized()
 
 func trigger_basic_attack() -> void:
-	if _dead or _stun_timer > 0.0 or attack_timer > 0.0:
+	if _dead or stun_timer > 0.0 or attack_timer > 0.0:
 		return
 	is_recalling = false
 	attack_timer = attack_cd
@@ -586,7 +586,7 @@ func trigger_basic_attack() -> void:
 				on_dealt_damage(attack_dmg)
 
 func trigger_skill(idx: int) -> void:
-	if _dead or _stun_timer > 0.0 or idx < 0 or idx > 2:
+	if _dead or stun_timer > 0.0 or idx < 0 or idx > 2:
 		return
 	if idx == 2 and not is_ult_unlocked():
 		return

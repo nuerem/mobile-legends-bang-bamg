@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	for enemy in enemies:
 		if not is_instance_valid(enemy):
 			continue
-		var eid := enemy.get_instance_id()
+		var eid: int = enemy.get_instance_id()
 		if hit_ids.has(eid):
 			continue
 		hit_ids[eid] = true
